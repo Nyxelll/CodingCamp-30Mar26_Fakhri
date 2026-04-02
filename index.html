@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Finance Tracker</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Expense & Budget Visualizer</h1>
+    <button id="theme-toggle" type="button">Toggle Dark Mode</button>
+  </header>
+
+  <main>
+    <section id="balance-display" aria-live="polite">
+      <span class="balance-label">Total Balance:</span>
+      <span class="balance-amount">$0.00</span>
+    </section>
+
+    <section>
+      <h2>Set Spending Limit</h2>
+      <form id="limit-form" novalidate>
+        <label for="limit-input">Spending Limit ($)</label>
+        <input type="number" id="limit-input" name="limit" min="0.01" step="0.01" placeholder="Enter limit amount">
+        <span class="error-message" id="limit-error" role="alert"></span>
+        <div class="form-actions">
+          <button type="submit">Set Limit</button>
+          <button type="button" id="clear-limit">Clear Limit</button>
+        </div>
+      </form>
+    </section>
+
+    <section>
+      <h2>Add Transaction</h2>
+      <form id="transaction-form" novalidate>
+        <div class="form-group">
+          <label for="item-name">Item Name</label>
+          <input type="text" id="item-name" name="name" placeholder="e.g. Groceries">
+          <span class="error-message" id="name-error" role="alert"></span>
+        </div>
+        <div class="form-group">
+          <label for="item-amount">Amount ($)</label>
+          <input type="number" id="item-amount" name="amount" min="0.01" step="0.01" placeholder="e.g. 25.00">
+          <span class="error-message" id="amount-error" role="alert"></span>
+        </div>
+        <div class="form-group">
+          <label for="item-category">Category</label>
+          <select id="item-category" name="category">
+            <option value="">-- Select Category --</option>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Fun">Fun</option>
+          </select>
+          <span class="error-message" id="category-error" role="alert"></span>
+        </div>
+        <button type="submit">Add Transaction</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Transactions</h2>
+      <div id="sort-controls">
+        <label for="sort-field">Sort by:</label>
+        <select id="sort-field">
+          <option value="">-- None --</option>
+          <option value="amount">Amount</option>
+          <option value="category">Category</option>
+        </select>
+        <button type="button" id="sort-direction" data-direction="asc">Ascending</button>
+      </div>
+      <ul id="transaction-list" aria-label="Transaction list"></ul>
+    </section>
+
+    <section>
+      <h2>Spending by Category</h2>
+      <div id="chart-container">
+        <canvas id="spending-chart" aria-label="Spending by category pie chart" role="img"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
